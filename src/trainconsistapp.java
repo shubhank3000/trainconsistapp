@@ -1,33 +1,23 @@
-import java.util.ArrayList;
+import java.util.HashSet;
 
-public class TrainBogies {
+public class UniqueBogieIDs {
     public static void main(String[] args) {
 
-        // Create ArrayList for passenger bogies
-        ArrayList<String> bogies = new ArrayList<>();
+        // Create HashSet for unique bogie IDs
+        HashSet<String> bogieIDs = new HashSet<>();
 
-        // Add bogies
-        bogies.add("Sleeper");
-        bogies.add("AC Chair");
-        bogies.add("First Class");
+        // Adding bogie IDs
+        bogieIDs.add("B101");
+        bogieIDs.add("B102");
+        bogieIDs.add("B103");
+        bogieIDs.add("B101"); // Duplicate
+        bogieIDs.add("B102"); // Duplicate
 
-        // Display bogies after insertion
-        System.out.println("Bogies after adding:");
-        System.out.println(bogies);
+        // Display unique bogie IDs
+        System.out.println("Unique Bogie IDs:");
+        System.out.println(bogieIDs);
 
-        // Remove one bogie (AC Chair)
-        bogies.remove("AC Chair");
-
-        // Display bogies after removal
-        System.out.println("\nBogies after removing AC Chair:");
-        System.out.println(bogies);
-
-        // Check if Sleeper exists
-        boolean exists = bogies.contains("Sleeper");
-        System.out.println("\nDoes Sleeper bogie exist? " + exists);
-
-        // Final list state
-        System.out.println("\nFinal Bogie List:");
-        System.out.println(bogies);
+        // Show effect of duplicate insertion
+        System.out.println("\nTotal unique bogies: " + bogieIDs.size());
     }
 }
