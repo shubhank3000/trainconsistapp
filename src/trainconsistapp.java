@@ -1,23 +1,36 @@
-import java.util.HashSet;
+import java.util.LinkedList;
 
-public class UniqueBogieIDs {
+public class TrainConsist {
     public static void main(String[] args) {
 
-        // Create HashSet for unique bogie IDs
-        HashSet<String> bogieIDs = new HashSet<>();
+        // Create LinkedList for train consist
+        LinkedList<String> train = new LinkedList<>();
 
-        // Adding bogie IDs
-        bogieIDs.add("B101");
-        bogieIDs.add("B102");
-        bogieIDs.add("B103");
-        bogieIDs.add("B101"); // Duplicate
-        bogieIDs.add("B102"); // Duplicate
+        // Add bogies
+        train.add("Engine");
+        train.add("Sleeper");
+        train.add("AC");
+        train.add("Cargo");
+        train.add("Guard");
 
-        // Display unique bogie IDs
-        System.out.println("Unique Bogie IDs:");
-        System.out.println(bogieIDs);
+        System.out.println("Initial Train Consist:");
+        System.out.println(train);
 
-        // Show effect of duplicate insertion
-        System.out.println("\nTotal unique bogies: " + bogieIDs.size());
+        // Insert Pantry Car at position 2 (index starts from 0)
+        train.add(2, "Pantry Car");
+
+        System.out.println("\nAfter adding Pantry Car at position 2:");
+        System.out.println(train);
+
+        // Remove first and last bogie
+        train.removeFirst();
+        train.removeLast();
+
+        System.out.println("\nAfter removing first and last bogie:");
+        System.out.println(train);
+
+        // Final state
+        System.out.println("\nFinal Ordered Train Consist:");
+        System.out.println(train);
     }
 }
